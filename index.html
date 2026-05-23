@@ -406,6 +406,184 @@
   svg .lbl-primary { font-family: 'Fraunces', serif; font-weight: 700; fill: var(--ink); }
   svg .lbl-secondary { fill: var(--ink-2); }
   svg .lbl-tertiary { fill: var(--ink-3); }
+
+  /* ===== AGENT DEFINITION ASIDE ===== */
+  .defn {
+    margin: 20px 0 4px;
+    padding: 14px 18px;
+    background: var(--paper-2);
+    border-left: 3px solid var(--ink);
+    max-width: 720px;
+  }
+  .defn .mono { display: block; margin-bottom: 6px; }
+  .defn p:last-child { font-size: 0.98rem; color: var(--ink-2); line-height: 1.5; }
+  .defn strong { color: var(--ink); font-weight: 700; }
+
+  /* ===== INTERACTIVE SUB-SCENE: the voice line ===== */
+  .subscene {
+    margin: 60px 0;
+    padding: 32px 28px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    scroll-margin-top: 40px;
+  }
+  .subscene .subscene-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--context);
+    text-transform: uppercase;
+  }
+  .subscene h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin: 8px 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .subscene .subscene-lede {
+    color: var(--ink-2);
+    margin-bottom: 24px;
+    max-width: 720px;
+  }
+
+  .call-picker {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .call-btn {
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink-3);
+    border-radius: 2px;
+    padding: 12px 14px;
+    cursor: pointer;
+    text-align: left;
+    flex: 1 1 220px;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .call-btn:hover { border-color: var(--ink); }
+  .call-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .call-btn .call-tag {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    color: var(--ink-3);
+  }
+  .call-btn.active .call-tag { color: var(--paper-2); }
+
+  .transcript {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink);
+    padding: 14px 18px;
+    background: var(--paper);
+    border-left: 3px solid var(--context);
+    margin: 4px 0 22px;
+  }
+
+  .viz-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  @media (max-width: 720px) {
+    .viz-row { grid-template-columns: 1fr; }
+  }
+
+  .viz-panel {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 18px 20px;
+  }
+  .viz-panel .panel-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+  }
+
+  .folder-tree {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.75;
+    color: var(--ink);
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .folder-tree .node {
+    display: block;
+    transition: opacity 0.35s, color 0.35s;
+  }
+  .folder-tree .node.skipped {
+    opacity: 0.3;
+  }
+  .folder-tree .node.loaded {
+    color: var(--ink);
+  }
+
+  .token-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .token-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 70px;
+    align-items: center;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+  }
+  .token-row .label { color: var(--ink-2); }
+  .token-row .track {
+    background: var(--paper-2);
+    height: 14px;
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .token-row .fill {
+    height: 100%;
+    transition: width 0.4s ease-out;
+  }
+  .token-row.lazy .fill { background: var(--context); }
+  .token-row.mono-bar .fill { background: var(--prompt); opacity: 0.85; }
+  .token-row .value { text-align: right; color: var(--ink-2); }
+
+  .scale-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+
+  .subscene-caption {
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    margin-top: 22px;
+    max-width: 720px;
+    font-style: italic;
+  }
 </style>
 </head>
 <body>
@@ -417,12 +595,18 @@
   <span class="mono eyebrow">A field guide — AI engineering, in one bakery</span>
   <h1>Prompt, Context &amp; Harness Engineering</h1>
   <p class="lede">Three ways of working with AI. Same story, three zoom levels — one bakery, viewed up close, mid-range, and from across the street.</p>
+
+  <aside class="defn">
+    <span class="mono">a note on terminology</span>
+    <p><strong>Agent</strong>: an LLM running in a loop with tools and a persistent workspace, deciding its own next step. When this guide says "agent," that is what it means. The <em>harness</em> is what decides what the loop can do, and the <em>context</em> is what the loop knows on any given turn.</p>
+  </aside>
 </header>
 
 <div class="jumps">
   <a href="#compare">▸ Side by side</a>
   <a href="#scene1">▸ Zoom 1 · Recipe card</a>
   <a href="#scene2">▸ Zoom 2 · The pantry</a>
+  <a href="#scene2b">▸ The voice line (interactive)</a>
   <a href="#scene3">▸ Zoom 3 · The bakery</a>
   <a href="#flow">▸ End-to-end order</a>
   <a href="#summary">▸ Quick reference</a>
@@ -682,6 +866,138 @@
     </div>
   </div>
 </section>
+
+<!-- ============ SUB-SCENE 2b — THE VOICE LINE (interactive) ============ -->
+<section id="scene2b" class="subscene">
+  <p class="subscene-num">Sub-scene 02b · interactive · voice agent on the bakery line</p>
+  <h3>Same kitchen, three very different callers</h3>
+  <p class="subscene-lede">A voice agent picks up the bakery's phone. The caller could want anything: hours, a custom order, a complaint. Stuffing every recipe, policy, and FAQ into one giant prompt blows the context window on the first call. The fix is a folder structure that lets the agent load only the slice it needs, one call at a time. Pick a call to see which part of the folder lights up.</p>
+
+  <div class="call-picker" id="callPicker">
+    <button class="call-btn active" data-call="0" type="button">
+      <span class="call-tag">Call 1 · FAQ</span>
+      "What time do you close today?"
+    </button>
+    <button class="call-btn" data-call="1" type="button">
+      <span class="call-tag">Call 2 · Custom order</span>
+      "I need a dairy-free three-tier wedding cake for August 12."
+    </button>
+    <button class="call-btn" data-call="2" type="button">
+      <span class="call-tag">Call 3 · Complaint</span>
+      "My birthday order was late and the box was crushed."
+    </button>
+  </div>
+
+  <div class="transcript" id="transcript"></div>
+
+  <div class="viz-row">
+    <div class="viz-panel">
+      <p class="panel-label">Folder context loaded for this call</p>
+      <div class="folder-tree" id="folderTree"></div>
+    </div>
+    <div class="viz-panel">
+      <p class="panel-label">Tokens consumed, same scale</p>
+      <div class="token-bars">
+        <div class="token-row lazy">
+          <span class="label">hierarchical</span>
+          <div class="track"><div class="fill" id="fillLazy" style="width:0%"></div></div>
+          <span class="value" id="valLazy">0 tok</span>
+        </div>
+        <div class="token-row mono-bar">
+          <span class="label">monolithic</span>
+          <div class="track"><div class="fill" id="fillMono" style="width:0%"></div></div>
+          <span class="value" id="valMono">0 tok</span>
+        </div>
+      </div>
+      <p class="scale-note">Scale: 0 to 50,000 tokens. The monolithic baseline stuffs every workspace into every call.</p>
+    </div>
+  </div>
+
+  <p class="subscene-caption">
+    The folder hierarchy is <em>context engineering at the file-system level</em>. It is not a new kind of agent. It is the same agent loop, made usable across many tasks without context bankruptcy.
+  </p>
+</section>
+
+<script>
+(function() {
+  const calls = [
+    {
+      transcript: "What time do you close today?",
+      loaded: ['root', 'front-counter'],
+      tokensLazy: 1200,
+      tokensMonolithic: 47000,
+      lazyLabel: "1.2k tok",
+      monoLabel: "47k tok",
+    },
+    {
+      transcript: "I need a dairy-free three-tier wedding cake for August 12.",
+      loaded: ['root', 'kitchen-ops'],
+      tokensLazy: 4800,
+      tokensMonolithic: 47000,
+      lazyLabel: "4.8k tok",
+      monoLabel: "47k tok",
+    },
+    {
+      transcript: "My birthday order was late and the box was crushed.",
+      loaded: ['root', 'followup'],
+      tokensLazy: 1800,
+      tokensMonolithic: 47000,
+      lazyLabel: "1.8k tok",
+      monoLabel: "47k tok",
+    },
+  ];
+
+  const nodes = [
+    { id: 'root',          line: 'sunrise-bakery/' },
+    { id: 'root',          line: '├── CLAUDE.md           ← root map: tone, hours, intent router' },
+    { id: 'front-counter', line: '├── front-counter/' },
+    { id: 'front-counter', line: '│   └── CLAUDE.md       ← hours, pricing, GF list, delivery zones' },
+    { id: 'kitchen-ops',   line: '├── kitchen-ops/' },
+    { id: 'kitchen-ops',   line: '│   └── CLAUDE.md       ← recipes, allergens, lead times' },
+    { id: 'followup',      line: '└── followup/' },
+    { id: 'followup',      line: '    └── CLAUDE.md       ← order lookup, refund policy, escalation' },
+  ];
+
+  const SCALE_MAX = 50000;
+
+  const treeEl = document.getElementById('folderTree');
+  const transcriptEl = document.getElementById('transcript');
+  const fillLazy = document.getElementById('fillLazy');
+  const fillMono = document.getElementById('fillMono');
+  const valLazy = document.getElementById('valLazy');
+  const valMono = document.getElementById('valMono');
+  const picker = document.getElementById('callPicker');
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[ch]);
+  }
+
+  function render(callIdx) {
+    const c = calls[callIdx];
+    transcriptEl.textContent = '"' + c.transcript + '"';
+
+    treeEl.innerHTML = nodes.map(n => {
+      const cls = c.loaded.includes(n.id) ? 'node loaded' : 'node skipped';
+      return '<span class="' + cls + '">' + escapeHtml(n.line) + '</span>';
+    }).join('');
+
+    fillLazy.style.width = (c.tokensLazy / SCALE_MAX * 100) + '%';
+    fillMono.style.width = (c.tokensMonolithic / SCALE_MAX * 100) + '%';
+    valLazy.textContent = c.lazyLabel;
+    valMono.textContent = c.monoLabel;
+  }
+
+  picker.addEventListener('click', e => {
+    const btn = e.target.closest('.call-btn');
+    if (!btn) return;
+    picker.querySelectorAll('.call-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(parseInt(btn.dataset.call, 10));
+  });
+
+  render(0);
+})();
+</script>
 
 <!-- ============ SCENE 3 — THE BAKERY ============ -->
 <section id="scene3" class="scene scene-3">
